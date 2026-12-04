@@ -1,0 +1,125 @@
+app:
+  # Run `forge register` before first deploy; Forge replaces this template ID with your app's assigned ID.
+  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+  runtime:
+    name: nodejs24.x
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  rovo:
+    tag: cpulse
+    description: Change-control readiness, audit packets, and evidence checks
+    keywords:
+      - compliance
+      - change-control
+      - audit
+      - readiness
+
+modules:
+  jira:issuePanel:
+    - key: compliancepulse-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: CompliancePulse
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  rovo:agent:
+    - key: compliancepulse-agent
+      name: CompliancePulse
+      description: Evaluates regulated change readiness and produces traceable evidence packets.
+      prompt: >-
+        You are CompliancePulse, a change-control assistant. Use the provided actions
+        to evaluate Jira changes, check segregation of duties, and publish audit packets.
+        Treat missing or ambiguous evidence as missing. Never claim that an organization
+        is compliant or that a control is certified. Explain each blocker and cite the
+        returned evidence and framework mapping.
+      conversationStarters:
+        - Is this Jira change ready for release?
+        - Check author, approver, and deployer separation for this issue.
+        - Generate an audit packet for this change.
+      actions:
+        - evaluate-release-readiness
+        - generate-audit-packet
+        - check-segregation-of-duties
+
+  rovo:mcp:
+    - key: compliancepulse-mcp
+      name: CompliancePulse MCP
+      tools:
+        - evaluate-release-readiness
+        - generate-audit-packet
+        - check-segregation-of-duties
+
+  action:
+    - key: evaluate-release-readiness
+      name: Evaluate release readiness
+      function: evaluateReadinessAction
+      actionVerb: GET
+      description: Evaluate evidence completeness, separation of duties, risk, and change windows for a Jira issue.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: The Jira issue key to evaluate, such as FIN-42.
+        frameworks:
+          title: Framework IDs
+          type: string
+          required: false
+          description: Optional comma-separated SOX_ITGC, ISO_27001_A8, FDA_21_CFR_PART_11.
+    - key: generate-audit-packet
+      name: Generate audit packet
+      function: generatePacketAction
+      actionVerb: CREATE
+      description: Generate a SHA-256 tamper-evident Markdown and JSON audit packet and publish it to Confluence.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: The Jira issue key to include in the packet.
+        spaceKey:
+          title: Confluence space key
+          type: string
+          required: true
+          description: The Confluence space where the packet page will be created.
+    - key: check-segregation-of-duties
+      name: Check segregation of duties
+      function: sodAction
+      actionVerb: GET
+      description: Verify that the change author, approver, and deployer are distinct Jira identities.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: The Jira issue key to check.
+
+  function:
+    - key: resolver
+      handler: src/resolvers/index.handler
+    - key: evaluateReadinessAction
+      handler: src/resolvers/index.evaluateReleaseReadiness
+    - key: generatePacketAction
+      handler: src/resolvers/index.generateAuditPacket
+    - key: sodAction
+      handler: src/resolvers/index.checkSegregationOfDuties
+
+resources:
+  - key: main
+    path: src/frontend/index.tsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:confluence-content.all
+    - write:confluence-content
+    - storage:app
+    - read:chat:rovo
+    - read:graph:issue:jira
+    - read:graph:pull-request:external
