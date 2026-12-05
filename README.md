@@ -2,6 +2,13 @@
 
 CompliancePulse is a Jira issue panel and Rovo app for regulated change-control reviews. It scores evidence completeness, checks separation of duties and change windows, maps the record to selected frameworks, and publishes a deterministic Markdown + JSON audit packet to Confluence. It uses Teamwork Graph to resolve Jira-linked Bitbucket pull-request metadata.
 
+## Live Forge Deployment (Codegeist 2026)
+
+- **Forge App ID**: `ari:cloud:ecosystem::app/37c5bb8b-407a-48bc-8f14-4dcde5913a82` (Production `v2.1.0`, **Runs on Atlassian** eligible)
+- **Target Apps**: Jira (primary) + Confluence
+- **One-Click Judge/Evaluator Install Link**: [Install CompliancePulse on Jira & Confluence](https://developer.atlassian.com/console/install/37c5bb8b-407a-48bc-8f14-4dcde5913a82?signature=AYABeIuJe%2BPjfZMyDSjT324wAJ0AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBV6a97bNiXSaFeiWJoJmutwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDMTGSTKtiPNaBWcNbAIBEIA7AJMdfZ2YOg%2B1rFssZ8vL8hUPvsfdhehys%2FAdororoRdWCS1fJxhCGEhaYjyMk4%2BMqAWfKW4j0M6HE%2F4AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGEcsTp2FFRahq4KcjfHw44AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMkf5FMJ7BTaxmoTJUAgEQgDvFWIakrJxev2HVpLy2ZYDn%2BkbD4DShhY0saphfKXwWYhrIYoHEK4MJe5qPev0n4MxAqm%2FoHFdwA%2BY9SQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUTMTPVAMVSfDyAyhM7CoPsAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxwnw3v0I%2FkFO56BJ8CARCAOxM7c4BKjjTiz%2Fp1OL2z0Xy70Mvl5pNPiS78yzH69WnqK7639%2B7covsC56HyyK7MxcHBD%2B%2F27i677r7%2FAgAAAAAMAAAQAAAAAAAAAAAAAAAAAGQ0Fme6ccb9xzOfkYJNbQr%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIFFoJbIROaaXhkv6MlYBM17%2Bqt3mooEdrt5juSnkKDVCq9SM0Ep%2B3vLwsOTSzyJr2kpJnTPGbnwLSuYa8jIYUGvc0%3D&product=jira&product=confluence)
+- **Codegeist 2026 Tracks**: Apps for Specialized Industries (Primary) + Best Agents (`rovo:agent`) + Best App with Atlassian MCP (`rovo:mcp`) + Best Teamwork Graph Integration (`requestTeamworkGraph`)
+
 > The framework mappings are control-support references, not legal advice, a compliance certification, a validated quality-management system, or a substitute for an organization's approved e-signature and immutable audit-trail controls. Validate the app against your own control design before production use.
 
 ## Architecture
