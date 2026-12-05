@@ -1,4 +1,4 @@
-import type { FrameworkId } from '../engine/compliance.ts';
+import type { FrameworkId } from '../engine/compliance';
 
 export interface ComplianceTools {
   evaluateReleaseReadiness(input: { issueKey: string; frameworks?: FrameworkId[] }): Promise<unknown>;

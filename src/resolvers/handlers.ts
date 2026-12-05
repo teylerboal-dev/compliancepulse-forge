@@ -4,7 +4,7 @@ import {
   verifySegregationOfDuties,
   type ChangeRecord,
   type FrameworkId,
-} from '../engine/compliance.ts';
+} from '../engine/compliance';
 
 function markdownToConfluenceStorage(markdown: string): string {
   const escapeHtml = (value: string) => value

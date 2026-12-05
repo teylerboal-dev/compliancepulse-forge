@@ -1,6 +1,5 @@
 app:
-  # Run `forge register` before first deploy; Forge replaces this template ID with your app's assigned ID.
-  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+  id: ari:cloud:ecosystem::app/37c5bb8b-407a-48bc-8f14-4dcde5913a82
   runtime:
     name: nodejs24.x
   compatibility:
@@ -30,13 +29,15 @@ modules:
   rovo:agent:
     - key: compliancepulse-agent
       name: CompliancePulse
-      description: Evaluates regulated change readiness and produces traceable evidence packets.
+      description: Evaluates regulated change readiness and produces traceable
+        evidence packets.
       prompt: >-
-        You are CompliancePulse, a change-control assistant. Use the provided actions
-        to evaluate Jira changes, check segregation of duties, and publish audit packets.
-        Treat missing or ambiguous evidence as missing. Never claim that an organization
-        is compliant or that a control is certified. Explain each blocker and cite the
-        returned evidence and framework mapping.
+        You are CompliancePulse, a change-control assistant. Use the provided
+        actions to evaluate Jira changes, check segregation of duties, and
+        publish audit packets. Treat missing or ambiguous evidence as missing.
+        Never claim that an organization is compliant or that a control is
+        certified. Explain each blocker and cite the returned evidence and
+        framework mapping.
       conversationStarters:
         - Is this Jira change ready for release?
         - Check author, approver, and deployer separation for this issue.
@@ -59,7 +60,8 @@ modules:
       name: Evaluate release readiness
       function: evaluateReadinessAction
       actionVerb: GET
-      description: Evaluate evidence completeness, separation of duties, risk, and change windows for a Jira issue.
+      description: Evaluate evidence completeness, separation of duties, risk, and
+        change windows for a Jira issue.
       inputs:
         issueKey:
           title: Jira issue key
@@ -75,7 +77,8 @@ modules:
       name: Generate audit packet
       function: generatePacketAction
       actionVerb: CREATE
-      description: Generate a SHA-256 tamper-evident Markdown and JSON audit packet and publish it to Confluence.
+      description: Generate a SHA-256 tamper-evident Markdown and JSON audit packet
+        and publish it to Confluence.
       inputs:
         issueKey:
           title: Jira issue key
@@ -91,7 +94,8 @@ modules:
       name: Check segregation of duties
       function: sodAction
       actionVerb: GET
-      description: Verify that the change author, approver, and deployer are distinct Jira identities.
+      description: Verify that the change author, approver, and deployer are distinct
+        Jira identities.
       inputs:
         issueKey:
           title: Jira issue key
@@ -101,13 +105,13 @@ modules:
 
   function:
     - key: resolver
-      handler: src/resolvers/index.handler
+      handler: resolvers/index.handler
     - key: evaluateReadinessAction
-      handler: src/resolvers/index.evaluateReleaseReadiness
+      handler: resolvers/index.evaluateReleaseReadiness
     - key: generatePacketAction
-      handler: src/resolvers/index.generateAuditPacket
+      handler: resolvers/index.generateAuditPacket
     - key: sodAction
-      handler: src/resolvers/index.checkSegregationOfDuties
+      handler: resolvers/index.checkSegregationOfDuties
 
 resources:
   - key: main

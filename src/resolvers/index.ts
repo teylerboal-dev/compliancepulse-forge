@@ -1,7 +1,7 @@
 import api, { route, storage } from '@forge/api';
 import Resolver from '@forge/resolver';
-import type { ChangeRecord } from '../engine/compliance.ts';
-import { createResolverHandlers } from './handlers.ts';
+import type { ChangeRecord } from '../engine/compliance';
+import { createResolverHandlers } from './handlers';
 
 const CHANGE_RECORD_PROPERTY = 'compliancepulse-change-record';
 

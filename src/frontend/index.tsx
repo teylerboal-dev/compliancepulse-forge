@@ -15,7 +15,7 @@ import ForgeReconciler, {
   Textfield,
   useProductContext,
 } from '@forge/react';
-import type { FrameworkId } from '../engine/compliance.ts';
+import type { FrameworkId } from '../engine/compliance';
 
 interface Readiness {
   issueKey: string;

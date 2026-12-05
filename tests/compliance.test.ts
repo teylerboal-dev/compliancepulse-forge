@@ -4,9 +4,9 @@ import {
   evaluateCompliance,
   generateAuditPacket,
   verifySegregationOfDuties,
-} from '../src/engine/compliance.ts';
-import { createResolverHandlers } from '../src/resolvers/handlers.ts';
-import { createMcpServer } from '../src/mcp/server.ts';
+} from '../src/engine/compliance';
+import { createResolverHandlers } from '../src/resolvers/handlers';
+import { createMcpServer } from '../src/mcp/server';
 
 const completeChange = {
   issueKey: 'FIN-42',
